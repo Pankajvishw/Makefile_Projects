@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/mod1.dir/mod1.cpp.o -o mod1  -lm 
