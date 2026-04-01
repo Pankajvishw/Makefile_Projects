@@ -1,4 +1,4 @@
-name: Makefile CI
+name: Project 2
 
 on:
   push:
