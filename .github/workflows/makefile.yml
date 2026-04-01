@@ -1,0 +1,32 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Prepare Build Directories
+      working-directory: project_2
+      run: make build_dir
+
+    - name: Install dependencies
+      working-directory: project_2
+      run: make install
+
+    - name: Build Project using makefile
+      working-directory: project_2
+      run: make
+      
+    - name: Run Executable
+      working-directory: project_2
+      run: |
+        echo -e "EID:3\nEID:1\nEID:4\n0\n" | ./bins/uic
